@@ -3,8 +3,8 @@
   "slug": "pergamon-altar",
   "name": "Pergamon Altar",
   "state": "Out now, and free",
-  "state_text": "It runs on standalone headsets and on a Windows PC with a headset. A browser version is on its way. So far it has only been tested on a Steam Frame.",
-  "itch": "",
+  "state_text": "It runs on standalone headsets, on a Windows PC with a headset, and in the browser. The only headset it has been tested on so far is the Steam Frame.",
+  "itch": "https://brillengeist.itch.io/pergamon-altar",
   "github": "https://github.com/brillengeist/pergamon-altar/releases",
   "line": "A seated, narrated tour in VR of the Great Altar of Pergamon, from first light until night.",
   "card": "A seated, narrated tour of the Great Altar of Pergamon. You spend a whole day there, from first light until night, and are back in a museum hall after about a quarter of an hour.",
@@ -38,7 +38,7 @@
     "text": "The tour ends in a museum hall. The giant from the beginning is there, and now you know which building he fought on."}
   ],
   "facts": [
-   ["What it runs on", "There is one download for standalone headsets (Steam Frame, Quest, Pico, Vive) and one for Windows. Only the Steam Frame has been tested, so reports from other headsets are welcome."],
+   ["What it runs on", "There is one download for standalone headsets (Steam Frame, Quest, Pico, Vive) and one for Windows. The browser version works with the mouse or a finger, and with a headset if the browser supports WebXR. Only the Steam Frame has been tested, so reports from other headsets are welcome."],
    ["Sitting down", "You stay seated the whole time. The tour runs by itself, and two presses of the trigger take you on sooner. The menu has a pause, subtitles and a list of the stops."],
    ["The voices", "The narration is in English or German. The voices are computer generated, made with ElevenLabs."],
    ["The sculptures", "Some of the figures are 3D scans of casts in Copenhagen and Kiel. Others are photographs of the originals, published in 1910. The building around them is a reconstruction."],
