@@ -4,6 +4,7 @@ import html
 import json
 
 X = json.load(open('experiences.json'))
+WORKS = json.load(open('works.json'))
 SITE = 'https://brillengeist.github.io'
 e = html.escape
 
@@ -83,10 +84,22 @@ def get(x):
     return f'<p class="get"><a class="button" href="{x["itch"]}">Download or open in the browser</a> <a href="{x["github"]}">Downloads on GitHub</a></p>'
 
 
-# the home page shows the first experience; more of them would follow as a list below it
+# the home page shows the first experience in full; the works in WORKS follow below it and link straight to itch.io
 x = X[0]
+
+
+def work(w):
+    parts = ''.join(f'''<div>{picture(q['img'], (1280, 720), q['alt'], '(max-width: 760px) 94vw, 600px')}<h3>{e(q['name'])}</h3><p>{e(q['text'])}</p></div>
+''' for q in w['parts'])
+    return f'''<section class="wrap work" id="{w['slug']}"><div class="head"><h2>{e(w['name'])}</h2><p>{e(w['text'])}</p></div>
+<div class="parts">
+{parts}</div>
+<div class="head"><p>{e(w['state'])}</p><p class="get"><a class="button" href="{w['itch']}">Download on itch.io</a> <a href="{w['github']}">Downloads on GitHub</a></p></div></section>
+'''
+
+
 size = next(d['size'] for d in x['day'] if d['id'] == x['cover'])
-p = head('brillengeist: VR places and experiments', 'A small label for VR places and experiments. The first one is Pergamon Altar, a seated, narrated tour.', 'share.jpg', '')
+p = head('brillengeist: VR places and experiments', 'A small label for VR places and experiments. Pergamon Altar is a narrated tour, The Great Wave puts you inside the print by Hokusai.', 'share.jpg', '')
 p += f'''<main class="home">
 <header class="wrap name"><h1><img src="img/wordmark.svg" alt="brillengeist" width="1000" height="162"></h1>
 <p>A small label for VR places and experiments.</p></header>
@@ -97,7 +110,7 @@ p += f'''<main class="home">
 <div class="left"><h2><a href="{x['slug']}.html">{e(x['name'])}</a></h2><p>{e(x['card'])}</p></div>
 <div class="right"><h3>{e(x['state'])}</h3><p>{e(x['state_text'])} The narration is in English and German.</p>{get(x)}<p><a href="{x['slug']}.html">See the tour, hour by hour</a></p></div>
 </section>
-<section class="wrap about"><h2>The ghost in the glasses</h2>
+{''.join(work(w) for w in WORKS)}<section class="wrap about"><h2>The ghost in the glasses</h2>
 <div><p>Brille is German for glasses, and a VR headset is a VR-Brille. Geist means ghost.</p></div></section>
 </main>
 '''
@@ -131,4 +144,4 @@ open('404.html', 'w').write(p + foot())
 
 urls = [''] + [f"{x['slug']}.html" for x in X]
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-print(len(X), 'experience(s)')
+print(len(X) + len(WORKS), 'experience(s)')

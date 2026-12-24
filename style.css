@@ -82,6 +82,15 @@ img{display:block;max-width:100%;height:auto}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding:clamp(72px,11vw,150px) 0 0}
 .about h2{font-size:clamp(34px,4.6vw,64px);max-width:9ch}
 
+/* further works, below the first */
+.work{padding-top:clamp(72px,11vw,150px)}
+.work .head,.parts{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+.work h2{font-size:clamp(34px,4.6vw,64px)}
+.work .get{margin:0;align-content:start}
+.parts{margin:clamp(28px,4vw,48px) 0 32px}
+.parts img{width:100%}
+.parts h3{font-size:24px;line-height:1.2;margin:.8em 0 .4em}
+
 /* a place: the whole day as a strip, then hour by hour */
 .bar{padding:16px 0}
 .bar a{display:inline-flex;align-items:center;gap:10px}
@@ -126,7 +135,7 @@ body{font-size:17px}
 .ghost{width:47%;max-width:230px;margin:-21% auto 0}
 .left{padding-top:20px}
 .right{padding-top:14px}
-.about,.intro,.hour,.facts dl{grid-template-columns:1fr}
+.about,.intro,.hour,.facts dl,.work .head,.parts{grid-template-columns:1fr}
 .strip{height:300px;gap:2px}
 .strip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hour img{order:-1}
