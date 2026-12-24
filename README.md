@@ -3,9 +3,9 @@
 The website of brillengeist. Plain HTML and CSS, and one script (`look.js`) for the view one can turn.
 
 - Text and facts live in `experiences.json`. Edit it, then run `python3 build.py`.
-- Further works on the start page live in `works.json`.
+- The three worlds in the headset on the start page live in `worlds.json`: their moments, where one looks on arrival, and what is marked.
+- `clip/` holds the short films, `img/look/` the views. Both are drawn by the apps themselves.
 - `build.py` writes `index.html`, one page per experience, `404.html` and `sitemap.xml`. Do not edit those by hand.
-- `img/look/` holds the views, drawn by the app itself: six directions for each time of day, in two sizes.
+- A view is six directions in one picture, in two sizes (`tools/panorama.gd` and `tools/panorama.py` in the apps).
 - Pictures come from `store/itch/make_assets.py` in the brillengeist folder.
-- When the itch.io page is public, put its address into `"itch"`; the link then appears on the page.
 - Font: Red Hat Display, SIL Open Font License (`fonts/OFL-RedHatDisplay.txt`).

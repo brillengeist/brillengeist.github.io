@@ -1,0 +1,282 @@
+[
+ {
+  "id": "adrift",
+  "name": "Adrift",
+  "title": "Adrift in the Great Wave",
+  "ask": "How far out",
+  "start": 2,
+  "page": "great-wave.html#drift-open",
+  "text": "You sit in one of the boats in Hokusai's print, behind the rowers. It takes seven and a half minutes, nobody says a word, and the great wave comes down over you.",
+  "state": "Out now, and free",
+  "state_text": "For standalone headsets. So far it has only run on a computer screen, not on a headset.",
+  "button": "Download on itch.io",
+  "itch": "https://brillengeist.itch.io/great-wave",
+  "still": "drift-wave",
+  "size": [
+   1600,
+   900
+  ],
+  "alt": "The great wave from the boat: a hollow of dark blue stripes with white foam reaching out over it.",
+  "moments": [
+   {
+    "id": "calm",
+    "name": "Calm water",
+    "sun": "#cfe3e6",
+    "home": [
+     4,
+     3
+    ],
+    "alt": "The boat on calm water, with Mount Fuji ahead."
+   },
+   {
+    "id": "rising",
+    "name": "The sea rises",
+    "sun": "#5b9fd0",
+    "home": [
+     4,
+     3
+    ],
+    "alt": "The boat in high waves."
+   },
+   {
+    "id": "great",
+    "name": "The great wave",
+    "sun": "#2456b8",
+    "home": [
+     -34,
+     12
+    ],
+    "alt": "The great wave stands high over the boat on the left."
+   }
+  ],
+  "spots": [
+   {
+    "name": "Mount Fuji",
+    "yaw": 16,
+    "pitch": 5,
+    "text": "The highest mountain in Japan. The print belongs to a series called Thirty-six Views of Mount Fuji."
+   },
+   {
+    "name": "The rowers",
+    "yaw": 13,
+    "pitch": -19,
+    "text": "These were fast boats. They brought fresh fish to the market in Edo, which is Tokyo now."
+   },
+   {
+    "name": "The great wave",
+    "yaw": -58,
+    "pitch": 22,
+    "at": [
+     "great"
+    ],
+    "text": "The stripes and the foam follow the print. The foam is cut from it."
+   },
+   {
+    "name": "Behind you",
+    "yaw": 180,
+    "pitch": -3,
+    "text": "The stern of the boat. The print does not show this side, so we made it up."
+   }
+  ]
+ },
+ {
+  "id": "wave",
+  "name": "The Great Wave",
+  "title": "The Great Wave",
+  "ask": "Where you are",
+  "start": 1,
+  "page": "great-wave.html",
+  "text": "You start in a printer's workshop in Edo, in the winter of 1831. Then the picture is printed again around you, colour by colour, and tells you its stories.",
+  "state": "Out now, and free",
+  "state_text": "For standalone headsets, with an audio guide in English or Japanese. So far it has only run on a computer screen, not on a headset.",
+  "button": "Download on itch.io",
+  "itch": "https://brillengeist.itch.io/great-wave",
+  "still": "wave-inside",
+  "size": [
+   1600,
+   900
+  ],
+  "alt": "Inside the print: the layers of the wave stand in space, with small red seals on them.",
+  "moments": [
+   {
+    "id": "workshop",
+    "name": "The workshop",
+    "sun": "#ffb14a",
+    "home": [
+     -2,
+     -9
+    ],
+    "alt": "A printer's workshop at dusk, with the print on a low desk and Mount Fuji in the window."
+   },
+   {
+    "id": "inside",
+    "name": "Inside the print",
+    "sun": "#f3e4c6",
+    "home": [
+     4,
+     10
+    ],
+    "alt": "Inside the print, with the wave ahead and blank paper all around."
+   }
+  ],
+  "spots": [
+   {
+    "name": "The print",
+    "yaw": 0,
+    "pitch": -25,
+    "at": [
+     "workshop"
+    ],
+    "text": "At its real size, twenty-six centimetres by thirty-eight. People held it in both hands."
+   },
+   {
+    "name": "The key block",
+    "yaw": 40,
+    "pitch": -29,
+    "at": [
+     "workshop"
+    ],
+    "text": "The block with the lines. It is carved the wrong way round, so that the paper comes out right."
+   },
+   {
+    "name": "Sheets on the line",
+    "yaw": -25,
+    "pitch": 11,
+    "at": [
+     "workshop"
+    ],
+    "text": "The stages of one picture. Each sheet has one more colour than the last."
+   },
+   {
+    "name": "Claws",
+    "yaw": -1,
+    "pitch": 31,
+    "at": [
+     "inside"
+    ],
+    "text": "Vincent van Gogh wrote to his brother Theo that these waves are claws. The white is bare paper."
+   },
+   {
+    "name": "Mount Fuji",
+    "yaw": 16,
+    "pitch": 5,
+    "at": [
+     "inside"
+    ],
+    "text": "The small white peak is the reason this picture exists."
+   },
+   {
+    "name": "Paper",
+    "yaw": 180,
+    "pitch": 3,
+    "at": [
+     "inside"
+    ],
+    "text": "Hokusai drew nothing here. The pale waves are ours, pressed into the paper without ink."
+   }
+  ]
+ },
+ {
+  "id": "altar",
+  "name": "Pergamon Altar",
+  "title": "Pergamon Altar",
+  "ask": "Time of day",
+  "start": 3,
+  "page": "pergamon-altar.html",
+  "text": "A seated, narrated tour of the Great Altar of Pergamon. You spend a whole day there, from first light until night, and are back in a museum hall after about a quarter of an hour.",
+  "state": "Out now, and free",
+  "state_text": "For standalone headsets, Windows and the browser, in English, German or Japanese. Version 0.9.0 ran on a Steam Frame. No other headset has been tested.",
+  "button": "Download or open in the browser",
+  "itch": "https://brillengeist.itch.io/pergamon-altar",
+  "still": "sunset",
+  "size": [
+   1290,
+   726
+  ],
+  "alt": "The altar at sunset: a wide flight of marble stairs, rows of columns above it and a cypress to the left.",
+  "moments": [
+   {
+    "id": "predawn",
+    "name": "First light",
+    "alt": "The terrace before sunrise, the altar dark against a red sky.",
+    "sun": "#c98a9c",
+    "home": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "sunrise",
+    "name": "Sunrise",
+    "alt": "The sun rises behind the altar.",
+    "sun": "#ffd9a0",
+    "home": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "forenoon",
+    "name": "Late morning",
+    "alt": "The altar under a blue sky.",
+    "sun": "#fff",
+    "home": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "sunset",
+    "name": "Sunset",
+    "alt": "The setting sun lights the stairs of the altar.",
+    "sun": "#ffb14a",
+    "home": [
+     0,
+     7
+    ]
+   },
+   {
+    "id": "night",
+    "name": "Night",
+    "alt": "The altar in moonlight.",
+    "sun": "#8ea6e8",
+    "home": [
+     0,
+     7
+    ]
+   }
+  ],
+  "spots": [
+   {
+    "name": "The stairs",
+    "yaw": 0,
+    "pitch": 2,
+    "text": "Almost twenty metres wide. They lead up to an open courtyard, where the altar for the offerings stood."
+   },
+   {
+    "name": "Dionysus",
+    "yaw": 35,
+    "pitch": 4,
+    "text": "The god of wine charges at a giant, with two satyrs and his panther."
+   },
+   {
+    "name": "Temple of Athena",
+    "yaw": -73,
+    "pitch": 15,
+    "text": "One terrace up. It was already more than a hundred years old when the altar was new."
+   },
+   {
+    "name": "The valley",
+    "yaw": 118,
+    "pitch": 1,
+    "text": "The river Kaikos runs through it to the sea."
+   },
+   {
+    "name": "West",
+    "yaw": 180,
+    "pitch": -1,
+    "text": "The sun goes down almost exactly in line with the stairs."
+   }
+  ]
+ }
+]

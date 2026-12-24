@@ -3,7 +3,7 @@
   "slug": "pergamon-altar",
   "name": "Pergamon Altar",
   "state": "Out now, and free",
-  "state_text": "It runs on standalone headsets, on a Windows PC with a headset, and in the browser. The only headset it has been tested on so far is the Steam Frame.",
+  "state_text": "It runs on standalone headsets, on a Windows PC with a headset, and in the browser. The only headset it has been tested on so far is the Steam Frame, with version 0.9.0.",
   "itch": "https://brillengeist.itch.io/pergamon-altar",
   "github": "https://github.com/brillengeist/pergamon-altar/releases",
   "line": "A seated, narrated tour in VR of the Great Altar of Pergamon, from first light until night.",
@@ -12,55 +12,272 @@
   "cover": "sunset",
   "cover_alt": "The altar at sunset: a wide flight of marble stairs, rows of columns above it and a cypress to the left.",
   "day": [
-   {"id": "dark", "hour": "In the dark", "pos": "50% 50%", "size": [800, 450],
+   {
+    "id": "dark",
+    "hour": "In the dark",
+    "pos": "50% 50%",
+    "size": [
+     800,
+     450
+    ],
     "alt": "The bearded head of a giant, lit from the side, on black.",
-    "text": "It starts with a face made of stone. A light moves across it, and every curl throws its own shadow. This is a giant, more than two thousand years old."},
-   {"id": "map", "hour": "Still night", "pos": "52% 50%", "size": [800, 450],
+    "text": "It starts with a face made of stone. A light moves across it, and every curl throws its own shadow. This is a giant, more than two thousand years old."
+   },
+   {
+    "id": "map",
+    "hour": "Still night",
+    "pos": "52% 50%",
+    "size": [
+     800,
+     450
+    ],
     "alt": "A round relief map of Europe and the Mediterranean floating in the dark.",
-    "text": "A map shows where Pergamon was: near the coast of what is now Turkey, about 1800 kilometres southeast of Berlin. Then you float down to it, to a time around 170 BC."},
-   {"id": "dawn", "hour": "First light", "pos": "24% 50%", "size": [1600, 900],
+    "text": "A map shows where Pergamon was: near the coast of what is now Turkey, about 1800 kilometres southeast of Berlin. Then you float down to it, to a time around 170 BC."
+   },
+   {
+    "id": "dawn",
+    "hour": "First light",
+    "pos": "24% 50%",
+    "size": [
+     1600,
+     900
+    ],
     "alt": "The altar seen from a terrace above it at dawn, with a temple to the right and hills in the haze.",
-    "text": "You sit high up on the terrace of Athena, by her temple. You look down into the theatre, and then at the altar on the next terrace. Then the sun comes up."},
-   {"id": "morning", "hour": "Morning", "pos": "47% 50%", "size": [1280, 720],
+    "text": "You sit high up on the terrace of Athena, by her temple. You look down into the theatre, and then at the altar on the next terrace. Then the sun comes up."
+   },
+   {
+    "id": "morning",
+    "hour": "Morning",
+    "pos": "47% 50%",
+    "size": [
+     1280,
+     720
+    ],
     "alt": "The east side of the altar. Two groups of the frieze are painted in blue, red and green.",
-    "text": "On the east side Zeus and Athena fight the giants. The frieze was probably painted, and for a moment you see what that may have looked like."},
-   {"id": "noon", "hour": "Late morning", "pos": "61% 50%", "size": [1422, 800],
+    "text": "On the east side Zeus and Athena fight the giants. The frieze was probably painted, and for a moment you see what that may have looked like."
+   },
+   {
+    "id": "noon",
+    "hour": "Late morning",
+    "pos": "61% 50%",
+    "size": [
+     1422,
+     800
+    ],
     "alt": "The southern end of the east frieze in bright sun, with the torso of Apollo on the wall.",
-    "text": "At the southern corner Apollo has lost his head and his arms. The panels next to him are in Berlin and appear here as old photographs. In the afternoon you move on to the north side, which is in shadow for most of the day."},
-   {"id": "sunset", "hour": "Sunset", "pos": "32% 50%", "size": [1290, 726],
+    "text": "At the southern corner Apollo has lost his head and his arms. The panels next to him are in Berlin and appear here as old photographs. In the afternoon you move on to the north side, which is in shadow for most of the day."
+   },
+   {
+    "id": "sunset",
+    "hour": "Sunset",
+    "pos": "32% 50%",
+    "size": [
+     1290,
+     726
+    ],
     "alt": "The altar at sunset: a wide flight of marble stairs, rows of columns above it and a cypress to the left.",
-    "text": "The entrance is on the west side: a flight of stairs almost twenty metres wide. The sun goes down almost exactly in line with it."},
-   {"id": "night", "hour": "Night", "pos": "77% 50%", "size": [1600, 900],
+    "text": "The entrance is on the west side: a flight of stairs almost twenty metres wide. The sun goes down almost exactly in line with it."
+   },
+   {
+    "id": "night",
+    "hour": "Night",
+    "pos": "77% 50%",
+    "size": [
+     1600,
+     900
+    ],
     "alt": "The altar at night under the moon.",
-    "text": "The altar stood for many more centuries. Then it was taken apart, and its stones went into a fortress wall. The excavation began in 1878."},
-   {"id": "hall", "hour": "Back in the hall", "pos": "45% 50%", "size": [1600, 900],
+    "text": "The altar stood for many more centuries. Then it was taken apart, and its stones went into a fortress wall. The excavation began in 1878."
+   },
+   {
+    "id": "hall",
+    "hour": "Back in the hall",
+    "pos": "45% 50%",
+    "size": [
+     1600,
+     900
+    ],
     "alt": "The giant's head on a pedestal in a bright round hall, with casts on both sides.",
-    "text": "The tour ends in a museum hall. The giant from the beginning is there, and now you know which building he fought on."}
+    "text": "The tour ends in a museum hall. The giant from the beginning is there, and now you know which building he fought on."
+   }
   ],
   "facts": [
-   ["What it runs on", "There is one download for standalone headsets (Steam Frame, Quest, Pico, Vive) and one for Windows. The browser version works with the mouse or a finger, and with a headset if the browser supports WebXR. Only the Steam Frame has been tested, so reports from other headsets are welcome."],
-   ["Sitting down", "You stay seated the whole time. The tour runs by itself, and two presses of the trigger take you on sooner. The menu has a pause, subtitles and a list of the stops."],
-   ["The voices", "The narration is in English or German. The voices are computer generated, made with ElevenLabs."],
-   ["The sculptures", "Some of the figures are 3D scans of casts in Copenhagen and Kiel. Others are photographs of the originals, published in 1910. The building around them is a reconstruction."],
-   ["The real one", "The frieze itself is in Berlin, in the Pergamon Museum."]
+   [
+    "What it runs on",
+    "There is one download for standalone headsets (Steam Frame, Quest, Pico, Vive) and one for Windows. The browser version works with the mouse or a finger, and with a headset if the browser supports WebXR. Only the Steam Frame has been tested, so reports from other headsets are welcome."
+   ],
+   [
+    "Sitting down",
+    "You stay seated the whole time. The tour runs by itself, and two presses of the trigger take you on sooner. The menu has a pause, subtitles and a list of the stops."
+   ],
+   [
+    "The voices",
+    "The narration is in English, German or Japanese. The voices are computer generated, made with ElevenLabs."
+   ],
+   [
+    "The sculptures",
+    "Some of the figures are 3D scans of casts in Copenhagen and Kiel. Others are photographs of the originals, published in 1910. The building around them is a reconstruction."
+   ],
+   [
+    "The real one",
+    "The frieze itself is in Berlin, in the Pergamon Museum."
+   ]
   ],
   "credits": "3D scans: SMK, Statens Museum for Kunst, Copenhagen (public domain). Zeus group and Kybele: Antikensammlung Kunsthalle zu Kiel (CC BY 4.0). Frieze photographs: H. Winnefeld 1910, Universitätsbibliothek Heidelberg. Map: NOAA, ETOPO 2022. Layout of the acropolis partly after OpenStreetMap data, © OpenStreetMap contributors (ODbL). Satellite colours: EOxCloudless by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016 and 2017 (CC BY 4.0, modified). Terrain: Copernicus WorldDEM-30, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA. All pictures on this page are from the app.",
-  "look": {
-   "start": 3,
-   "times": [
-    {"id": "predawn", "name": "First light", "alt": "The terrace before sunrise, the altar dark against a red sky."},
-    {"id": "sunrise", "name": "Sunrise", "alt": "The sun rises behind the altar."},
-    {"id": "forenoon", "name": "Late morning", "alt": "The altar under a blue sky."},
-    {"id": "sunset", "name": "Sunset", "alt": "The setting sun lights the stairs of the altar."},
-    {"id": "night", "name": "Night", "alt": "The altar in moonlight."}
-   ],
-   "spots": [
-    {"name": "The stairs", "yaw": 0, "pitch": 2, "text": "Almost twenty metres wide. They lead up to an open courtyard, where the altar for the offerings stood."},
-    {"name": "Dionysus", "yaw": 35, "pitch": 4, "text": "The god of wine charges at a giant, with two satyrs and his panther."},
-    {"name": "Temple of Athena", "yaw": -73, "pitch": 15, "text": "One terrace up. It was already more than a hundred years old when the altar was new."},
-    {"name": "The valley", "yaw": 118, "pitch": 1, "text": "The river Kaikos runs through it to the sea."},
-    {"name": "West", "yaw": 180, "pitch": -1, "text": "The sun goes down almost exactly in line with the stairs."}
-   ]
+  "clip": {
+   "text": "A whole day at the altar, from first light until night, in about a quarter of an hour. The clip takes fifteen seconds.",
+   "more": "See the tour, hour by hour"
   }
+ },
+ {
+  "slug": "great-wave",
+  "name": "The Great Wave",
+  "state": "Out now, and free",
+  "state_text": "Two separate apps for standalone headsets. This is an early version: so far both have only run on a computer screen, not on a headset. If you try one, please write in the comments on itch.io how it went.",
+  "itch": "https://brillengeist.itch.io/great-wave",
+  "button": "Download on itch.io",
+  "github": "https://github.com/brillengeist/great-wave/releases",
+  "line": "Two seated VR pieces inside Hokusai's Under the Wave off Kanagawa: one with an audio guide, one a boat ride without a word.",
+  "lead": "Two short, seated VR pieces that put you inside Hokusai's Under the Wave off Kanagawa. One has an audio guide, the other is a boat ride without a word.",
+  "strip": "Both pieces, scene by scene",
+  "day": [
+   {
+    "id": "wave-workshop",
+    "hour": "The workshop",
+    "pos": "44% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "A printer's workshop at dusk: the print on a low desk, a paper lamp, sheets on a line and Mount Fuji in the window.",
+    "text": "Edo, in the winter of 1831. The print stands on the desk at its real size, and on the line hang the sheets with one colour more each time.",
+    "part": [
+     "The Great Wave",
+     "With an audio guide in English or Japanese."
+    ]
+   },
+   {
+    "id": "wave-drops",
+    "hour": "The room breaks up",
+    "pos": "50% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The room has turned into thousands of blue and white drops around the print.",
+    "text": "You look at the ring, or press the trigger. The room comes apart into drops, and the print comes towards you."
+   },
+   {
+    "id": "wave-lines",
+    "hour": "First the lines",
+    "pos": "50% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "Only the dark blue lines of the print, on blank paper.",
+    "text": "The picture is printed again, many times its size. First the lines, then the dark blue, the brighter blue over it, the foam, the sky."
+   },
+   {
+    "id": "wave-inside",
+    "hour": "Inside",
+    "pos": "40% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The finished print in space, with small red seals on the wave, the mountain and the sky.",
+    "text": "Now you sit in it, and you can lean to look around the waves. Every red seal has a story, and you hear it by looking at the seal."
+   },
+   {
+    "id": "drift-open",
+    "hour": "The print opens",
+    "pos": "40% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The print from close up, its layers coming apart.",
+    "text": "You only sit down. The flat print opens, and the foam takes you in.",
+    "part": [
+     "Adrift in the Great Wave",
+     "Seven and a half minutes, and nobody says a word."
+    ]
+   },
+   {
+    "id": "drift-aboard",
+    "hour": "Aboard",
+    "pos": "48% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "In the boat, behind rowers in blue, with Mount Fuji ahead.",
+    "text": "You are in one of the boats, behind the rowers. The sea is calm, and the mountain is straight ahead."
+   },
+   {
+    "id": "drift-rising",
+    "hour": "The sea rises",
+    "pos": "48% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The boat between higher waves.",
+    "text": "The waves get higher and the boat starts to climb them."
+   },
+   {
+    "id": "drift-wave",
+    "hour": "The great wave",
+    "pos": "45% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The hollow of the great wave, dark blue stripes with white foam above.",
+    "text": "Then it stands over you, and comes down. This part can feel intense. If you get motion sick easily, start with the other piece."
+   },
+   {
+    "id": "drift-calm",
+    "hour": "Calm again",
+    "pos": "30% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The boat on quiet water, with a second boat and Mount Fuji.",
+    "text": "After the wave the water is quiet for a while."
+   },
+   {
+    "id": "drift-print",
+    "hour": "Back on paper",
+    "pos": "45% 50%",
+    "size": [
+     1600,
+     900
+    ],
+    "alt": "The boat and the wave, flat again at the edges like a print.",
+    "text": "The wave rises once more, and everything folds back into the print."
+   }
+  ],
+  "facts": [
+   [
+    "What it runs on",
+    "Standalone headsets with OpenXR: Steam Frame, Quest, Pico and Vive. Nobody has tried it on one yet, so reports are very welcome."
+   ],
+   [
+    "Sitting down",
+    "You stay seated in both. In The Great Wave you decide when to go on. Adrift runs by itself, and the boat rocks."
+   ],
+   [
+    "What is Hokusai's",
+    "In The Great Wave, everything with colour once you are inside comes from two old copies of the print. In Adrift, the boat, the rowers and the sea are modelled after it, and the foam on the breaking waves is cut from it."
+   ],
+   [
+    "The voices",
+    "The guide speaks English or Japanese. The voices are computer generated, made with ElevenLabs."
+   ]
+  ],
+  "credits": "Prints: The Metropolitan Museum of Art, New York (JP2569 and JP1847), and Rijksmuseum, Amsterdam (RP-P-1956-733), all in the public domain. All pictures on this page are from the apps."
  }
 ]

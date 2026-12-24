@@ -19,15 +19,15 @@ a:hover{text-decoration-thickness:3px}
 img{display:block;max-width:100%;height:auto}
 .wrap{width:min(1240px,100% - max(32px,7vw));margin-inline:auto}
 
-/* home: the page is a face. Picture = headset, ghost in the notch, one column of text under each eye */
-.name{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;padding:clamp(20px,3vw,36px) 0 clamp(18px,2.4vw,30px)}
+/* home: the page is a face. The view = headset, ghost in the notch, one column of text under each eye */
+.name{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 40px;padding:clamp(20px,2.6vw,32px) 0 clamp(16px,2vw,24px)}
 .name h1 img{width:clamp(280px,46vw,600px);margin-left:-1.6%}
-.name p{max-width:24ch;padding-bottom:.55em}
+.name p{max-width:27ch;padding-bottom:.4em}
 .face{display:grid;grid-template-columns:1fr clamp(190px,21vw,270px) 1fr;column-gap:clamp(24px,4vw,56px)}
-.face svg{position:absolute}
+.face>svg:not(.ghost){position:absolute}
 .look{grid-column:1/-1;position:relative}
-.visor{position:relative;clip-path:url(#visor-wide);aspect-ratio:1240/480;user-select:none}
-.visor img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.visor{position:relative;clip-path:url(#visor-wide);aspect-ratio:1240/520;user-select:none;-webkit-user-select:none}
+.visor img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .visor canvas{position:absolute;inset:0;width:100%;height:100%;animation:arrive .9s}
 @keyframes arrive{from{opacity:0}}
 .live .visor{cursor:grab;touch-action:pan-y}
@@ -35,32 +35,47 @@ img{display:block;max-width:100%;height:auto}
 .visor:focus-visible{outline:0}
 .look:has(.visor:focus-visible) .hint{outline:3px solid var(--plaster);outline-offset:3px;opacity:1}
 
-/* the day: five stops on a line, and the sun on it, which is the moon at night */
-.times{display:none;position:relative;border:0;margin:0 7% 18px;padding:0;grid-template-columns:repeat(5,1fr)}
-.live .times{display:grid}
-.times legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.times::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:2px;background:#3a3a41}
-.times b{position:absolute;z-index:1;top:0;left:calc(10% + 20%*var(--at));width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--sun,#ffb14a);transition:left .9s cubic-bezier(.3,.7,.2,1),background .9s;pointer-events:none}
-.look[style*="at: 0"],.look[style*="at:0"]{--sun:#c98a9c}
-.look[style*="at: 1"],.look[style*="at:1"]{--sun:#ffd9a0}
-.look[style*="at: 2"],.look[style*="at:2"]{--sun:#fff}
-.look[style*="at: 4"],.look[style*="at:4"]{--sun:#8ea6e8}
+/* three worlds, set large; the chosen one stands in red and cyan like the ghost */
+.worlds{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;border:0;margin:0 0 16px;padding:0;font-weight:800;font-size:clamp(28px,4.1vw,56px);line-height:1.1;letter-spacing:-.03em}
+.worlds legend,.times legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.worlds label{position:relative;color:#85858c;cursor:pointer;transition:color .15s}
+.worlds input,.times input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.worlds span{position:relative;display:block}
+.worlds span::before,.worlds span::after{content:attr(data-name) / "";position:absolute;inset:0;z-index:-1;opacity:0}
+.worlds span::before{color:var(--cyan)}
+.worlds span::after{color:var(--red)}
+.worlds label:hover{color:var(--plaster)}
+.worlds label:has(:checked){color:var(--plaster)}
+.worlds label:has(:checked) span::before{opacity:1;transform:translateX(-.07em)}
+.worlds label:has(:checked) span::after{opacity:1;transform:translateX(.07em)}
+.worlds label:has(:focus-visible) span{outline:3px solid var(--plaster);outline-offset:4px}
+
+/* where you are in it: stops on a line, and a sun that moves along */
+.line{min-height:52px;margin:0 0 16px}
+.times[hidden]{display:none}
+.times{position:relative;border:0;margin:0 7%;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.times::before{content:"";position:absolute;left:calc(50%/var(--n));right:calc(50%/var(--n));top:13px;height:2px;background:#3a3a41}
+.times b{position:absolute;z-index:1;top:0;left:calc(100%/var(--n)*(var(--at) + .5));width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--plaster);transition:left .9s cubic-bezier(.3,.7,.2,1),background .9s;pointer-events:none}
 .times label{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--dim);font-weight:600;font-size:16px;line-height:1.2;text-align:center}
-.times input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .times i{width:10px;height:10px;margin:9px 0;border-radius:50%;background:#85858c}
 .times label:hover,.times label:has(:checked){color:var(--plaster)}
 .times label:hover i{background:var(--plaster)}
 .times label:has(:focus-visible) span{outline:3px solid var(--plaster);outline-offset:4px}
 .loading .times b{animation:wait 1s infinite alternate}
 @keyframes wait{to{opacity:.45}}
+/* room is kept for the controls before the script has started, and they are gone without it */
+.look:not(.live) :is(.worlds,.times){visibility:hidden}
+@media(scripting:none){.look:not(.live) :is(.worlds,.line){display:none}}
 
 /* what there is to see */
-.spots{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1240/480;pointer-events:none;display:none}
-.live .spots{display:block}
+.spots,.turn,.hint{display:none}
+.live :is(.spots,.hint){display:block}
+.spots{position:absolute;left:0;right:0;pointer-events:none}
 .spots button{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;color:var(--plaster);font:600 16px/1.3 "Red Hat Display",system-ui,sans-serif;text-align:left;cursor:pointer;pointer-events:auto;transition:opacity .25s}
+.spots [hidden]{display:none}
 .spots .off{opacity:0;pointer-events:none}
-.spots i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--plaster) 0 5px,#08080a99 5.5px 9px,transparent 9.5px)}
-.spots span{position:absolute;left:16px;top:-16px;padding:5px 11px;border-radius:7px;background:#08080acc;width:max-content;max-width:270px}
+.spots i{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--plaster) 0 5px,#08080ab8 5.5px 9px,transparent 9.5px)}
+.spots span{position:absolute;left:16px;top:-16px;padding:5px 11px;border-radius:7px;background:#08080ad9;width:max-content;max-width:270px}
 .spots .west span{left:auto;right:16px}
 .spots button:hover span,.spots [aria-expanded=true] span{background:var(--ink)}
 .spots [aria-expanded=true]{z-index:2}
@@ -69,31 +84,69 @@ img{display:block;max-width:100%;height:auto}
 .spots em[hidden]{display:none}
 .spots button:focus-visible{outline:0}
 .spots button:focus-visible span{outline:3px solid var(--plaster)}
-.hint{display:none;position:absolute;left:50%;bottom:calc(20.4% + 14px);translate:-50% 0;margin:0;padding:6px 14px;border-radius:7px;background:#08080acc;font-weight:600;font-size:16px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
-.live .hint{display:block}
+.stage{position:relative}
+.stage .spots{inset:0}
+.live .turn{display:grid;place-items:center;position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;padding:0;border:0;border-radius:50%;background:#08080ab8;color:var(--plaster);cursor:pointer;transition:background .2s}
+.turn::before{content:"";width:13px;height:13px;border:solid currentColor;border-width:4px 4px 0 0;transform:translateX(-3px) rotate(45deg)}
+.turn.back{left:18px}
+.turn.on{right:18px}
+.turn.back::before{transform:translateX(3px) rotate(-135deg)}
+.turn:hover{background:var(--ink)}
+.hint{position:absolute;left:50%;top:18px;translate:-50% 0;margin:0;padding:6px 14px;border-radius:7px;background:#08080ad9;font-weight:600;font-size:16px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
 .touched .hint{opacity:0}
-.ghost{grid-column:2;grid-row:2;width:100%;margin-top:-38%}
-.left{grid-column:1;grid-row:2;padding-top:32px}
-.right{grid-column:3;grid-row:2;padding-top:32px}
-.left h2{font-size:clamp(34px,3.6vw,50px);margin-bottom:.4em}
+.say{position:absolute;left:50%;bottom:30%;translate:-50% 0;margin:0;padding:10px 18px;border-radius:7px;background:var(--ink);font-weight:600;width:max-content;max-width:80%}
+.say:empty{padding:0}
+
+/* the ghost: eyes that follow, and one twitch when the world changes */
+.ghost{grid-column:2;grid-row:2;width:100%;height:auto;margin-top:-38%;position:relative;pointer-events:none}
+.ghost .eye{transform:translate(var(--ex,0),var(--ey,0));transition:transform .12s ease-out}
+.ghost .f{opacity:0}
+.ghost .f0{opacity:1}
+.ghost.twitch .f0{animation:g0 .7s step-end}
+.ghost.twitch .f1{animation:g1 .7s step-end}
+.ghost.twitch .f2{animation:g2 .7s step-end}
+.ghost.twitch .f3{animation:g3 .7s step-end}
+@keyframes g0{0%{opacity:0}84%{opacity:1}}
+@keyframes g1{0%{opacity:1}22%{opacity:0}58%{opacity:1}70%{opacity:0}}
+@keyframes g2{0%{opacity:0}22%{opacity:1}42%{opacity:0}70%{opacity:1}84%{opacity:0}}
+@keyframes g3{0%{opacity:0}42%{opacity:1}58%{opacity:0}}
+.left{grid-column:1;grid-row:2;padding-top:28px}
+.right{grid-column:3;grid-row:2;padding-top:28px}
+.left[hidden],.right[hidden]{display:none}
+.left h2{font-size:clamp(30px,3.1vw,42px);margin-bottom:.4em}
 .left h2 a{color:inherit;text-decoration:none}
 .left h2 a:hover{text-decoration:underline;text-decoration-color:var(--cyan);text-decoration-thickness:4px}
-.right h3{font-size:24px;line-height:1.2;margin:.55em 0 .75em}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding:clamp(72px,11vw,150px) 0 0}
-.about h2{font-size:clamp(34px,4.6vw,64px);max-width:9ch}
+.right h3{font-size:24px;line-height:1.2;margin:.35em 0 .6em}
 
-/* further works, below the first */
-.work{padding-top:clamp(72px,11vw,150px)}
-.work .head,.parts{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
-.work h2{font-size:clamp(34px,4.6vw,64px)}
-.work .get{margin:0;align-content:start}
-.parts{margin:clamp(28px,4vw,48px) 0 32px}
-.parts img{width:100%}
-.parts h3{font-size:24px;line-height:1.2;margin:.8em 0 .4em}
+/* the clips */
+.clip{position:relative;background:#000}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.clip button{position:absolute;right:16px;bottom:16px;min-width:84px;padding:10px 16px;border:0;border-radius:12px;background:#08080ad9;color:var(--plaster);font:700 16px/1.25 "Red Hat Display",system-ui,sans-serif;cursor:pointer}
+.clip button:hover{background:var(--plaster);color:var(--ink)}
+.ride{padding-top:clamp(72px,10vw,140px)}
+.ride video{aspect-ratio:auto;height:min(82vh,56.25vw)}
+.ride .wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px 56px;padding-top:28px}
+.ride h2,.how h2,.about h2{font-size:clamp(34px,4.6vw,64px)}
+.pair{display:grid;grid-template-columns:7fr 5fr;gap:56px;padding-top:clamp(72px,10vw,140px);align-items:start}
+.pair>:last-child{margin-top:clamp(0px,9vw,130px)}
+.pair h2{font-size:clamp(28px,3vw,40px);margin:.75em 0 .45em}
+
+/* three steps, in order */
+.how{padding-top:clamp(72px,10vw,140px)}
+.how ol{list-style:none;counter-reset:n;margin:36px 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px 48px}
+.how li{counter-increment:n}
+.how li::before{content:counter(n);display:block;font-weight:900;font-size:84px;line-height:1;letter-spacing:-.05em;text-shadow:-5px 0 var(--cyan),5px 0 var(--red);margin:0 0 14px 5px}
+.how h3{font-size:24px;margin-bottom:.45em}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;padding-top:clamp(72px,10vw,140px)}
+.about h2{max-width:9ch}
 
 /* a place: the whole day as a strip, then hour by hour */
-.bar{padding:16px 0}
-.bar a{display:inline-flex;align-items:center;gap:10px}
+.bar{padding:16px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px}
+.bar nav,.foot nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.bar nav a,.foot nav a{padding:10px 0;font-weight:600}
+.bar nav a{color:inherit;text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-decoration-color:var(--cyan)}
+.bar>a{display:inline-flex;align-items:center;gap:10px}
 .intro{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 56px;align-items:end;padding:clamp(20px,4vw,52px) 0 clamp(28px,4vw,48px)}
 .intro h1{font-size:clamp(56px,9.4vw,132px);line-height:.86;letter-spacing:-.035em;margin-left:-.04em}
 .lead{font-size:clamp(20px,1.8vw,24px);line-height:1.4}
@@ -107,39 +160,53 @@ img{display:block;max-width:100%;height:auto}
 .hour{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px 56px;align-items:end;padding-top:clamp(56px,8vw,112px)}
 .hour h2{font-size:clamp(30px,3.2vw,44px);margin-bottom:.45em}
 .hour img{width:100%}
+.part{padding-top:clamp(72px,10vw,140px)}
+.part h2{font-size:clamp(40px,6vw,84px);letter-spacing:-.03em;margin-bottom:.25em}
+.part+.hour{padding-top:32px}
+.hour h3{font-size:clamp(28px,2.8vw,38px);margin-bottom:.45em}
 .facts{padding-top:clamp(72px,10vw,140px)}
 .facts dl{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin:0}
 dt{font-weight:800;font-size:24px;letter-spacing:-.015em;margin-bottom:.3em}
 dd{margin:0;max-width:52ch}
 .credits{margin-top:56px;color:var(--dim);font-size:15px;max-width:86ch}
 
-.foot{padding:clamp(64px,9vw,120px) 0 48px;color:var(--dim)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding:clamp(64px,9vw,120px) 0 48px;color:var(--dim)}
 .foot p{max-width:none}
 .lost{padding:12vh 0 4vh}
 .lost h1{font-size:clamp(44px,7vw,96px);margin-bottom:.35em}
 
+@media(max-width:1000px){.pair{gap:32px}.how ol{gap:28px}}
 @media(max-width:760px){
 body{font-size:17px}
 .name h1 img{width:min(100%,420px)}
 .name p{max-width:none;padding:0}
 .face{display:block}
-.visor{clip-path:url(#visor-tall)}
-.visor,.spots{aspect-ratio:360/330}
-.visor img{object-position:26% 50%}
-.times{margin:0 0 14px}
+.worlds{flex-direction:column;gap:2px;font-size:34px;margin-bottom:16px}
+.visor{clip-path:url(#visor-tall);aspect-ratio:360/330}
+.line{margin:0 0 14px;min-height:66px}
+.times{margin:0}
 .times label{font-size:13px}
 .spots button{font-size:15px}
 .spots span{max-width:190px}
 .spots .west span{top:-54px;right:-24px}
-.hint{bottom:calc(14.6% + 12px);font-size:15px}
-.ghost{width:47%;max-width:230px;margin:-21% auto 0}
-.left{padding-top:20px}
+.live .turn{top:auto;bottom:10px;width:48px;height:48px}
+.turn.back{left:14px}
+.turn.on{right:14px}
+.hint{font-size:15px;top:12px}
+.ghost{display:block;width:44%;max-width:210px;margin:-19% auto 0}
+.left{padding-top:8px}
 .right{padding-top:14px}
-.about,.intro,.hour,.facts dl,.work .head,.parts{grid-template-columns:1fr}
+.about,.intro,.hour,.facts dl,.ride .wrap,.pair,.how ol{grid-template-columns:1fr}
+.ride .wrap{gap:14px}
+.pair{gap:56px}
+.pair>:last-child{margin-top:0}
+.how li{display:grid;grid-template-columns:64px 1fr;column-gap:12px}
+.how li::before{grid-row:1/3;font-size:60px}
 .strip{height:300px;gap:2px}
 .strip span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hour img{order:-1}
 .facts dl{gap:28px}
 }
-@media(prefers-reduced-motion:reduce){.strip li,.times b,.hint,.spots button{transition:none}.visor canvas,.loading .times b{animation:none}}
+@media(forced-colors:active){:is(.worlds,.times) label:has(:checked) span{outline:3px solid Highlight;outline-offset:4px}.times b{background:Highlight}}
+@media(prefers-reduced-motion:reduce){.strip li,.times b,.hint,.spots button,.ghost .eye{transition:none}.visor canvas,.loading .times b{animation:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
