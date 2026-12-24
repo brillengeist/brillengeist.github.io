@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>brillengeist: VR places and experiments</title>
+<meta name="description" content="A small label for VR places and experiments. The first one is Pergamon Altar, a seated, narrated tour.">
+<link rel="canonical" href="https://brillengeist.github.io/">
+<meta property="og:title" content="brillengeist: VR places and experiments">
+<meta property="og:description" content="A small label for VR places and experiments. The first one is Pergamon Altar, a seated, narrated tour.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://brillengeist.github.io/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://brillengeist.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="img/logo-small.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/RedHatDisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="home">
+<header class="wrap name"><h1><img src="img/wordmark.svg" alt="brillengeist" width="1000" height="162"></h1>
+<p>A small label for VR places and experiments.</p></header>
+<section class="wrap face" aria-label="Pergamon Altar">
+<svg width="0" height="0" aria-hidden="true"><clipPath id="visor-wide" clipPathUnits="objectBoundingBox"><path d="M0.0677 0.0000L0.9323 0.0000Q1.0000 0.0000 1.0000 0.1750L1.0000 0.8250Q1.0000 1.0000 0.9323 1.0000L0.6613 1.0000L0.5871 0.7958L0.4129 0.7958L0.3387 1.0000L0.0677 1.0000Q0.0000 1.0000 0.0000 0.8250L0.0000 0.1750Q0.0000 0.0000 0.0677 0.0000Z"/></clipPath><clipPath id="visor-tall" clipPathUnits="objectBoundingBox"><path d="M0.1111 0.0000L0.8889 0.0000Q1.0000 0.0000 1.0000 0.1212L1.0000 0.8788Q1.0000 1.0000 0.8889 1.0000L0.7778 1.0000L0.6722 0.8545L0.3278 0.8545L0.2222 1.0000L0.1111 1.0000Q0.0000 1.0000 0.0000 0.8788L0.0000 0.1212Q0.0000 0.0000 0.1111 0.0000Z"/></clipPath></svg>
+<div class="look" style="--at:3">
+<fieldset class="times"><legend>Time of day</legend><b></b><label><input type="radio" name="time" value="predawn"><i></i><span>First light</span></label><label><input type="radio" name="time" value="sunrise"><i></i><span>Sunrise</span></label><label><input type="radio" name="time" value="forenoon"><i></i><span>Late morning</span></label><label><input type="radio" name="time" value="sunset" checked><i></i><span>Sunset</span></label><label><input type="radio" name="time" value="night"><i></i><span>Night</span></label></fieldset>
+<div class="visor" data-how="Use the arrow keys or drag to look around."><img src="img/sunset.webp" srcset="img/sunset-s.webp 800w, img/sunset.webp 1290w" sizes="(max-width: 1320px) 94vw, 1240px" alt="The altar at sunset: a wide flight of marble stairs, rows of columns above it and a cypress to the left." width="1290" height="726"></div>
+<div class="spots"></div>
+<p class="hint" aria-hidden="true">Drag to look around</p>
+</div>
+<script type="application/json" id="look-data">{"start": 3, "times": [{"id": "predawn", "name": "First light", "alt": "The terrace before sunrise, the altar dark against a red sky."}, {"id": "sunrise", "name": "Sunrise", "alt": "The sun rises behind the altar."}, {"id": "forenoon", "name": "Late morning", "alt": "The altar under a blue sky."}, {"id": "sunset", "name": "Sunset", "alt": "The setting sun lights the stairs of the altar."}, {"id": "night", "name": "Night", "alt": "The altar in moonlight."}], "spots": [{"name": "The stairs", "yaw": 0, "pitch": 2, "text": "Almost twenty metres wide. They lead up to an open courtyard, where the altar for the offerings stood."}, {"name": "Dionysus", "yaw": 35, "pitch": 4, "text": "The god of wine charges at a giant, with two satyrs and his panther."}, {"name": "Temple of Athena", "yaw": -73, "pitch": 15, "text": "One terrace up. It was already more than a hundred years old when the altar was new."}, {"name": "The valley", "yaw": 118, "pitch": 1, "text": "The river Kaikos runs through it to the sea."}, {"name": "West", "yaw": 180, "pitch": -1, "text": "The sun goes down almost exactly in line with the stairs."}]}</script>
+<script src="look.js" defer></script>
+<img class="ghost" src="img/logo-twitching.svg" alt="The brillengeist ghost, wearing a VR headset" width="384" height="300">
+<div class="left"><h2><a href="pergamon-altar.html">Pergamon Altar</a></h2><p>A seated, narrated tour of the Great Altar of Pergamon. You spend a whole day there, from first light until night, and are back in a museum hall after about a quarter of an hour.</p></div>
+<div class="right"><h3>Out now, and free</h3><p>It runs on standalone headsets and on a Windows PC with a headset. A browser version is on its way. So far it has only been tested on a Steam Frame. The narration is in English and German.</p><p class="get"><a class="button" href="https://github.com/brillengeist/pergamon-altar/releases">Download from GitHub</a></p><p><a href="pergamon-altar.html">See the tour, hour by hour</a></p></div>
+</section>
+<section class="wrap about"><h2>The ghost in the glasses</h2>
+<div><p>Brille is German for glasses, and a VR headset is a VR-Brille. Geist means ghost.</p></div></section>
+</main>
+<footer class="wrap foot"><p>brillengeist: VR places and experiments. <a href="https://github.com/brillengeist">GitHub</a></p></footer>
+</body>
+</html>
