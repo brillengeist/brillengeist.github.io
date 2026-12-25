@@ -115,11 +115,11 @@ p += f'''<main class="home">
 <div class="stage"><div class="visor" data-how="Use the arrow keys or drag to look around.">{picture(first['still'], first['size'], first['alt'], '(max-width: 1320px) 94vw, 1240px', lazy=False)}</div>
 <div class="spots"></div>
 <button type="button" class="turn back" aria-label="Look left"></button><button type="button" class="turn on" aria-label="Look right"></button>
-<p class="hint" aria-hidden="true">Drag, or use the arrow keys</p>
+<p class="hint" aria-hidden="true"><span>Drag, or use the arrow keys</span><span>Swipe left or right to look around</span></p>
 <p class="say" role="status"></p></div>
 </div>
 <script type="application/json" id="look-data">{data}</script>
-<script src="look.js" defer></script>
+<script src="look.js" defer onerror="document.querySelector('.look').classList.add('plain')"></script>
 {ghost()}
 {said}</section>
 <section class="ride" id="great-wave">

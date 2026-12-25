@@ -29,7 +29,7 @@ for (const clip of document.querySelectorAll('.clip')) {
   button.hidden = false
   video.onplay = video.onpause = say
   button.onclick = () => { wanted = video.paused; wanted ? video.play().catch(() => {}) : video.pause() }
-  new IntersectionObserver(([at]) => { at.isIntersecting && wanted ? video.play().catch(() => {}) : video.pause() }, { threshold: .35 }).observe(clip)
+  new IntersectionObserver(all => { const at = all.at(-1); at.isIntersecting && wanted ? video.play().catch(() => {}) : video.pause() }, { threshold: .35 }).observe(clip)
 }
 
 headset()
@@ -44,7 +44,7 @@ function headset() {
   const canvas = document.createElement('canvas')
   const asked = { antialias: false, alpha: false, powerPreference: 'low-power' }
   const gl = canvas.getContext('webgl2', asked) || canvas.getContext('webgl', asked) // 2 filters across the cube's edges
-  if (!gl) return
+  if (!gl) return box.classList.add('plain')
   const narrow = matchMedia('(max-width: 760px)')
   const size = narrow.matches ? 1024 : 1536
   const RAD = Math.PI / 180
@@ -65,7 +65,7 @@ at.x+=jump;m=step(.15+.7*r(row+50.),tear);s+=k*(.02+abs(jump)*.16);}
 vec3 c=see(at,m);if(abs(s)>.0008){c.r=see(at+vec2(s,0.),m).r;vec3 o=see(at-vec2(s,0.),m);c.gb=o.gb;}
 gl_FragColor=vec4(c,1.);}`))
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return box.classList.add('plain')
   gl.useProgram(program)
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
@@ -271,18 +271,27 @@ gl_FragColor=vec4(c,1.);}`))
   document.addEventListener('visibilitychange', wake)
   canvas.addEventListener('webglcontextlost', () => { // the still picture takes over, and nothing pretends to be live
     gone = true; now = next = null; running = false
-    canvas.remove(); box.classList.remove('live', 'loading'); layer.replaceChildren(); marks = []
+    canvas.remove(); box.classList.remove('live', 'loading'); box.classList.add('plain'); layer.replaceChildren(); marks = []
     world = worlds[0]; moment = world.moments[world.start]; mark() // the still picture belongs to the first world
     still.alt = stillAlt
     for (const name of ['role', 'tabindex', 'aria-label']) visor.removeAttribute(name)
   })
   let begun = false
-  new IntersectionObserver(async ([entry]) => {
+  new IntersectionObserver(async seenNow => {
+    const entry = seenNow.at(-1)
     seen = entry.isIntersecting
     if (seen && !begun) {
       begun = true
-      try { now = await load(moment.id) } catch { begun = false; return }
+      for (let tries = 0; !now; tries++) {
+        try { now = await load(moment.id) } catch { // the still picture stays, without a gap for the controls
+          if (gone) return
+          box.classList.add('plain')
+          if (tries === 4) return
+          await new Promise(done => setTimeout(done, 2000 * 2 ** tries))
+        }
+      }
       if (gone) return
+      box.classList.remove('plain')
       measure(); arrive(); mark(); show(); draw()
       still.after(canvas); still.alt = ''
       visor.setAttribute('role', 'application'); visor.tabIndex = 0
